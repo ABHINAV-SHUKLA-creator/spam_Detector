@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spam Detector</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px}
+  textarea{width:100%;height:140px;padding:10px;font-size:16px;box-sizing:border-box}
+  button{margin-top:10px;padding:10px 20px;font-size:16px;cursor:pointer}
+  #result{margin-top:20px;padding:14px;border-radius:8px;display:none;font-size:18px}
+  .spam{background:#fde2e2;color:#9b1c1c}.ham{background:#dcfce7;color:#14532d}
+</style>
+</head>
+<body>
+<h1>Spam Detector</h1>
+<textarea id="text" placeholder="Paste a message..."></textarea><br>
+<button onclick="check()">Check</button>
+<div id="result"></div>
+<script>
+async function check(){
+  const text=document.getElementById('text').value;
+  const res=await fetch('/api/predict',{method:'POST',
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+  const data=await res.json();
+  const box=document.getElementById('result');
+  box.style.display='block';
+  if(data.error){box.className='';box.textContent=data.error;return;}
+  box.className=data.label;
+  box.textContent=data.label.toUpperCase()+' (spam score: '+data.spam_score+')';
+}
+</script>
+</body>
+</html>
