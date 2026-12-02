@@ -3,6 +3,10 @@
 SMS/email spam classifier: TF-IDF + (Naive Bayes | Logistic Regression | Linear SVM),
 best model picked by F1, served through a Flask app and REST API.
 
+## Dataset and Libraries 
+The SMS Spam Collection (UCI/Kaggle, about 5,574 labelled messages) is split 80/20 with stratification. The 1,115 test messages hold 149 spam and 966 ham (imbalanced). 
+Libraries: pandas, scikit-learn, joblib, Flask, matplotlib, requests, pytest.
+
 ## Structure
 ```
 spam-detector/
